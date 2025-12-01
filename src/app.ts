@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import booksRouter from "./routes/books";
@@ -8,11 +9,9 @@ app.use("/api", booksRouter);
 
 const run = async () => {
   try {
-    await mongoose.connect(
-      "mongodb://root:example@localhost:27017/library?authSource=admin",
-    );
+    await mongoose.connect(process.env.MONGO_DB_URL as string);
     app.listen(3050, () => {
-      console.log("Started on", 3050);
+      console.log("Started on", process.env.PORT);
     });
     console.log("MongoDB подключена успешно");
   } catch (error) {
